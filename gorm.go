@@ -13,11 +13,7 @@ import (
 	"go.uber.org/zap/zapcore"
 	"gorm.io/gorm/utils"
 
-	logger2 "gorm.io/gorm/logger"
-)
-
-var (
-	todo = context.TODO()
+	thirdGormLogger "gorm.io/gorm/logger"
 )
 
 type gormLogger struct {
@@ -27,23 +23,23 @@ type gormLogger struct {
 	skipMapMutex  sync.RWMutex // 保护skipMap的并发安全
 }
 
-func NewGormLogger(logger Logger, slowThreshold time.Duration, minLevel map[string]zapcore.Level) logger2.Interface {
+func NewGormLogger(logger Logger, slowThreshold time.Duration, minLevel map[string]zapcore.Level) thirdGormLogger.Interface {
 	targetLogger := &gormLogger{Logger: logger, slowThreshold: slowThreshold, minLevels: minLevel}
 	targetLogger.AutoSkip()
 	return targetLogger
 }
 
-func (l *gormLogger) LogMode(level logger2.LogLevel) logger2.Interface {
+func (l *gormLogger) LogMode(level thirdGormLogger.LogLevel) thirdGormLogger.Interface {
 	var targetLevel zapcore.Level
 
 	switch level {
-	case logger2.Info:
+	case thirdGormLogger.Info:
 		targetLevel = zapcore.InfoLevel
-	case logger2.Warn:
+	case thirdGormLogger.Warn:
 		targetLevel = zapcore.WarnLevel
-	case logger2.Error:
+	case thirdGormLogger.Error:
 		targetLevel = zapcore.ErrorLevel
-	case logger2.Silent:
+	case thirdGormLogger.Silent:
 		targetLevel = zapcore.PanicLevel
 	}
 
@@ -53,19 +49,19 @@ func (l *gormLogger) LogMode(level logger2.LogLevel) logger2.Interface {
 }
 
 // Info callbacks.go replace c.processor.db.gormLogger.Info(context.Background(), "replacing callback `%v` from %v\n", name, utils.FileWithLineNum())
-func (l gormLogger) Info(ctx context.Context, msg string, data ...interface{}) {
+func (l *gormLogger) Info(ctx context.Context, msg string, data ...interface{}) {
 	l.Logger.Info(fmt.Sprintf(msg, data...))
 }
 
-func (l gormLogger) Warn(ctx context.Context, s string, i ...interface{}) {
+func (l *gormLogger) Warn(ctx context.Context, s string, i ...interface{}) {
 	l.Logger.Warn(s, zap.Any(`值`, append([]interface{}{utils.FileWithLineNum()}, i...)))
 }
 
-func (l gormLogger) Error(ctx context.Context, s string, i ...interface{}) {
+func (l *gormLogger) Error(ctx context.Context, s string, i ...interface{}) {
 	l.Logger.Error(s, zap.Any(`值`, append([]interface{}{utils.FileWithLineNum()}, i...)))
 }
 
-func (l gormLogger) Trace(ctx context.Context, begin time.Time, fc func() (string, int64), err error) {
+func (l *gormLogger) Trace(ctx context.Context, begin time.Time, fc func() (string, int64), err error) {
 	elapsed := time.Since(begin)
 	sql, rows := fc()
 	switch {
@@ -107,7 +103,7 @@ func (l gormLogger) Trace(ctx context.Context, begin time.Time, fc func() (strin
 		}
 	}
 }
-func (l gormLogger) gormFields(msg string, data ...interface{}) []zap.Field {
+func (l *gormLogger) gormFields(msg string, data ...interface{}) []zap.Field {
 	return []zap.Field{
 		zap.String(`信息`, fmt.Sprintf(msg, data...)),
 	}
@@ -135,7 +131,7 @@ var (
 func (l *gormLogger) AutoSkip() {
 	l.skipMapMutex.Lock()
 	defer l.skipMapMutex.Unlock()
-	
+
 	for i := 2; i < 15; i++ {
 		_, file, _, ok := runtime.Caller(i)
 		switch {

@@ -12,8 +12,7 @@ import (
 )
 
 var (
-	debug = false
-
+	debug        = false
 	debugPrintln = func(args ...interface{}) {
 		if debug {
 			log.Println(args...)
@@ -49,7 +48,7 @@ type Logger interface {
 	Start() Logger
 	// SetLevel 设置级别，可以调高或者调低
 	SetLevel(level zapcore.Level) Logger
-	// AddCallerSkip
+	// AddCallerSkip 添加调用链跳过的层数
 	AddCallerSkip(skip int) Logger
 }
 
@@ -70,19 +69,7 @@ type logger struct {
 	skip          int
 }
 
-/*
-NewLogger 生成一个日志器
-参数:
-*	underlying	*zap.Logger     			底层日志器
-*	name      	string          			对应的名称
-*	skip      	int             			跳过的堆栈
-*	setName   	bool            			是否需要设置名称
-*	last      	bool            			是否名称只需要最后一段
-* 	levelToPath map[zapcore.Level]string	不同级别重定向
-*	fields    	...zapcore.Field			字段
-返回值:
-*	*logger   	*logger         	日志器
-*/
+// NewLogger 生成一个日志器
 func NewLogger(underlying *zap.Logger, name string, skip int, setName, last bool, levelToPath map[zapcore.Level]string, duplicateKeys *Exist, fields ...zapcore.Field) *logger { //nolint:lll
 	result := &logger{
 		underlying:    underlying,
@@ -90,9 +77,7 @@ func NewLogger(underlying *zap.Logger, name string, skip int, setName, last bool
 		duplicateKeys: ensureDuplicateKeys(duplicateKeys),
 		fields:        fields,
 	}
-
 	debugPrintln(`NewLogger`, name, setName, skip)
-
 	if setName {
 		if last {
 			nameFields := strings.Split(name, `.`)
@@ -234,10 +219,10 @@ func (l logger) SetLevel(level zapcore.Level) Logger {
 	return result
 }
 
-func (l *logger) Start() Logger {
+func (l logger) Start() Logger {
 	return l.With(zap.String(`任务ID`, primitive.NewObjectID().Hex()))
 }
 
-func (l *logger) AddCallerSkip(skip int) Logger {
+func (l logger) AddCallerSkip(skip int) Logger {
 	return NewLogger(l.underlying, l.name, skip, false, false, l.levelToPath, l.duplicateKeys)
 }
