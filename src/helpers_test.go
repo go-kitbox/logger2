@@ -1,4 +1,4 @@
-package log2
+package src
 
 import (
 	"fmt"
@@ -75,7 +75,7 @@ func TestExist_Copy(t *testing.T) {
 	t.Run("复制空的Exist", func(t *testing.T) {
 		original := NewExist(5)
 		copy := original.Copy()
-		
+
 		require.NotNil(t, copy)
 		require.NotSame(t, original, copy)
 		require.NotSame(t, &original.data, &copy.data)
@@ -85,20 +85,20 @@ func TestExist_Copy(t *testing.T) {
 	t.Run("复制有数据的Exist", func(t *testing.T) {
 		original := NewExist(5)
 		keys := []string{"key1", "key2", "key3"}
-		
+
 		// 在原始对象中设置键
 		for _, key := range keys {
 			original.Set(key)
 		}
-		
+
 		// 复制对象
 		copy := original.Copy()
-		
+
 		// 验证复制的对象
 		require.NotSame(t, original, copy)
 		require.NotSame(t, &original.data, &copy.data)
 		require.Equal(t, len(original.data), len(copy.data))
-		
+
 		// 验证所有键都被复制
 		for _, key := range keys {
 			require.True(t, copy.Exist(key))
@@ -108,20 +108,20 @@ func TestExist_Copy(t *testing.T) {
 	t.Run("复制后独立性测试", func(t *testing.T) {
 		original := NewExist(5)
 		original.Set("original-key")
-		
+
 		copy := original.Copy()
-		
+
 		// 在复制对象中添加新键
 		copy.Set("copy-key")
-		
+
 		// 在原始对象中添加新键
 		original.Set("new-original-key")
-		
+
 		// 验证独立性
 		require.True(t, original.Exist("original-key"))
 		require.True(t, original.Exist("new-original-key"))
 		require.False(t, original.Exist("copy-key"))
-		
+
 		require.True(t, copy.Exist("original-key"))
 		require.True(t, copy.Exist("copy-key"))
 		require.False(t, copy.Exist("new-original-key"))
