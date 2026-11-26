@@ -1,8 +1,8 @@
 package main
 
 import (
-	"go-logging-demo/log/logger"
-	"go-logging-demo/log/server"
+	"github.com/go-kitbox/logger2/log/logger"
+	"github.com/go-kitbox/logger2/log/server"
 	"net/http"
 )
 

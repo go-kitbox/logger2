@@ -2,7 +2,7 @@ package server
 
 import (
 	"encoding/json"
-	"go-logging-demo/log/logger"
+	"github.com/go-kitbox/logger2/log/logger"
 	"net/http"
 )
 
