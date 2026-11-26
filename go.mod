@@ -1,4 +1,4 @@
-module go-logging-demo
+module github.com/go-kitbox/logger2
 
 go 1.21
 
