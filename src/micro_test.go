@@ -93,7 +93,7 @@ func TestMicroLogger_Fields(t *testing.T) {
 	microLog := NewMicroLogger(targetLogger)
 
 	t.Run("基本Fields测试", func(t *testing.T) {
-		fields := map[string]interface{}{
+		fields := map[string]any{
 			"user_id": 123,
 			"action":  "login",
 		}
@@ -128,7 +128,7 @@ func TestMicroLogger_Fields(t *testing.T) {
 
 	t.Run("空Fields测试", func(t *testing.T) {
 		recorded.TakeAll()
-		fields := map[string]interface{}{}
+		fields := map[string]any{}
 
 		newLogger := microLog.Fields(fields)
 		require.NotNil(t, newLogger)
@@ -144,7 +144,7 @@ func TestMicroLogger_Fields(t *testing.T) {
 		recorded.TakeAll()
 		microLog.options.CallerSkipCount = 1
 
-		fields := map[string]interface{}{"test": "value"}
+		fields := map[string]any{"test": "value"}
 		newLogger := microLog.Fields(fields)
 
 		require.NotNil(t, newLogger)
@@ -336,7 +336,7 @@ func TestMicroLogger_Integration(t *testing.T) {
 		require.NoError(t, err)
 
 		// 添加字段
-		loggerWithFields := microLog.Fields(map[string]interface{}{
+		loggerWithFields := microLog.Fields(map[string]any{
 			"service": "user-service",
 			"version": "1.0.0",
 		})
@@ -393,7 +393,7 @@ func TestMicroLogger_EdgeCases(t *testing.T) {
 
 	t.Run("大量字段测试", func(t *testing.T) {
 		recorded.TakeAll()
-		fields := make(map[string]interface{})
+		fields := make(map[string]any)
 		for i := 0; i < 100; i++ {
 			fields[fmt.Sprintf("field_%d", i)] = i
 		}

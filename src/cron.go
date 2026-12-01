@@ -12,11 +12,11 @@ type cronLogger struct {
 	Logger
 }
 
-func (l cronLogger) Printf(format string, values ...interface{}) {
+func (l cronLogger) Printf(format string, values ...any) {
 	l.Logger.Info(fmt.Sprintf(format, values...))
 }
 
-func (l cronLogger) Error(err error, msg string, keysAndValues ...interface{}) {
+func (l cronLogger) Error(err error, msg string, keysAndValues ...any) {
 	l.Logger.Error(fmt.Sprintf(msg, keysAndValues...), zap.Error(err))
 }
 
@@ -29,8 +29,8 @@ func DeriveCronLogger(baseLogger Logger, topic, method string) Logger {
 }
 
 // cronFormatTimes formats any time.Time values as RFC3339. 这块来自cron库
-func cronFormatTimes(keysAndValues []interface{}) []interface{} {
-	var formattedArgs []interface{}
+func cronFormatTimes(keysAndValues []any) []any {
+	var formattedArgs []any
 
 	for _, arg := range keysAndValues {
 		if t, ok := arg.(time.Time); ok {

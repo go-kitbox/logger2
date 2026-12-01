@@ -24,7 +24,7 @@ func (m microLogger) Options() microlog.Options {
 	return *m.options
 }
 
-func (m microLogger) Fields(fields map[string]interface{}) microlog.Logger {
+func (m microLogger) Fields(fields map[string]any) microlog.Logger {
 	zapFields := make([]zap.Field, 0, len(fields))
 
 	for k, v := range fields {
@@ -38,7 +38,7 @@ func (m microLogger) Fields(fields map[string]interface{}) microlog.Logger {
 	return NewMicroLogger(m.Logger.With(zapFields...))
 }
 
-func (m microLogger) Log(level microlog.Level, v ...interface{}) {
+func (m microLogger) Log(level microlog.Level, v ...any) {
 	switch level {
 	case microlog.InfoLevel:
 		m.Logger.Info(``, zap.Any(``, v))
@@ -55,7 +55,7 @@ func (m microLogger) Log(level microlog.Level, v ...interface{}) {
 	}
 }
 
-func (m microLogger) Logf(level microlog.Level, format string, v ...interface{}) {
+func (m microLogger) Logf(level microlog.Level, format string, v ...any) {
 	switch level {
 	case microlog.InfoLevel:
 		m.Logger.Info(fmt.Sprintf(format, v...))

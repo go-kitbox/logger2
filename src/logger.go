@@ -13,7 +13,7 @@ import (
 
 var (
 	debug        = false
-	debugPrintln = func(args ...interface{}) {
+	debugPrintln = func(args ...any) {
 		if debug {
 			log.Println(args...)
 		}

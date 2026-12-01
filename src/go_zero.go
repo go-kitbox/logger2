@@ -36,93 +36,93 @@ func NewGoZeroLogger(logger Logger, skip ...int) *GoZeroLogger {
 }
 
 // Debug 输出Debug级别日志
-func (g *GoZeroLogger) Debug(v ...interface{}) {
+func (g *GoZeroLogger) Debug(v ...any) {
 	if len(v) > 0 {
 		g.logger.Debug(formatMessage(v...))
 	}
 }
 
 // Debugf 输出格式化的Debug级别日志
-func (g *GoZeroLogger) Debugf(format string, v ...interface{}) {
+func (g *GoZeroLogger) Debugf(format string, v ...any) {
 	g.logger.Debug(formatMessagef(format, v...))
 }
 
 // Debugv 输出带字段的Debug级别日志
-func (g *GoZeroLogger) Debugv(v interface{}) {
+func (g *GoZeroLogger) Debugv(v any) {
 	g.logger.Debug("debug", zap.Any("data", v))
 }
 
 // Debugw 输出带键值对的Debug级别日志
-func (g *GoZeroLogger) Debugw(msg string, keysAndValues ...interface{}) {
+func (g *GoZeroLogger) Debugw(msg string, keysAndValues ...any) {
 	fields := convertKeysAndValues(keysAndValues...)
 	g.logger.Debug(msg, fields...)
 }
 
 // Error 输出Error级别日志
-func (g *GoZeroLogger) Error(v ...interface{}) {
+func (g *GoZeroLogger) Error(v ...any) {
 	if len(v) > 0 {
 		g.logger.Error(formatMessage(v...))
 	}
 }
 
 // Errorf 输出格式化的Error级别日志
-func (g *GoZeroLogger) Errorf(format string, v ...interface{}) {
+func (g *GoZeroLogger) Errorf(format string, v ...any) {
 	g.logger.Error(formatMessagef(format, v...))
 }
 
 // Errorv 输出带字段的Error级别日志
-func (g *GoZeroLogger) Errorv(v interface{}) {
+func (g *GoZeroLogger) Errorv(v any) {
 	g.logger.Error("error", zap.Any("data", v))
 }
 
 // Errorw 输出带键值对的Error级别日志
-func (g *GoZeroLogger) Errorw(msg string, keysAndValues ...interface{}) {
+func (g *GoZeroLogger) Errorw(msg string, keysAndValues ...any) {
 	fields := convertKeysAndValues(keysAndValues...)
 	g.logger.Error(msg, fields...)
 }
 
 // Info 输出Info级别日志
-func (g *GoZeroLogger) Info(v ...interface{}) {
+func (g *GoZeroLogger) Info(v ...any) {
 	if len(v) > 0 {
 		g.logger.Info(formatMessage(v...))
 	}
 }
 
 // Infof 输出格式化的Info级别日志
-func (g *GoZeroLogger) Infof(format string, v ...interface{}) {
+func (g *GoZeroLogger) Infof(format string, v ...any) {
 	g.logger.Info(formatMessagef(format, v...))
 }
 
 // Infov 输出带字段的Info级别日志
-func (g *GoZeroLogger) Infov(v interface{}) {
+func (g *GoZeroLogger) Infov(v any) {
 	g.logger.Info("info", zap.Any("data", v))
 }
 
 // Infow 输出带键值对的Info级别日志
-func (g *GoZeroLogger) Infow(msg string, keysAndValues ...interface{}) {
+func (g *GoZeroLogger) Infow(msg string, keysAndValues ...any) {
 	fields := convertKeysAndValues(keysAndValues...)
 	g.logger.Info(msg, fields...)
 }
 
 // Slow 输出慢查询日志（使用Warn级别）
-func (g *GoZeroLogger) Slow(v ...interface{}) {
+func (g *GoZeroLogger) Slow(v ...any) {
 	if len(v) > 0 {
 		g.logger.Warn(formatMessage(v...), zap.String("type", "slow"))
 	}
 }
 
 // Slowf 输出格式化的慢查询日志
-func (g *GoZeroLogger) Slowf(format string, v ...interface{}) {
+func (g *GoZeroLogger) Slowf(format string, v ...any) {
 	g.logger.Warn(formatMessagef(format, v...), zap.String("type", "slow"))
 }
 
 // Slowv 输出带字段的慢查询日志
-func (g *GoZeroLogger) Slowv(v interface{}) {
+func (g *GoZeroLogger) Slowv(v any) {
 	g.logger.Warn("slow", zap.Any("data", v), zap.String("type", "slow"))
 }
 
 // Sloww 输出带键值对的慢查询日志
-func (g *GoZeroLogger) Sloww(msg string, keysAndValues ...interface{}) {
+func (g *GoZeroLogger) Sloww(msg string, keysAndValues ...any) {
 	fields := convertKeysAndValues(keysAndValues...)
 	fields = append(fields, zap.String("type", "slow"))
 	g.logger.Warn(msg, fields...)
@@ -160,7 +160,7 @@ func (g *GoZeroLogger) WithFields(fields ...zap.Field) *GoZeroLogger {
 }
 
 // formatMessage 格式化消息
-func formatMessage(v ...interface{}) string {
+func formatMessage(v ...any) string {
 	if len(v) == 0 {
 		return ""
 	}
@@ -173,7 +173,7 @@ func formatMessage(v ...interface{}) string {
 }
 
 // formatMessagef 格式化消息（带格式）
-func formatMessagef(format string, v ...interface{}) string {
+func formatMessagef(format string, v ...any) string {
 	if len(v) == 0 {
 		return format
 	}
@@ -181,7 +181,7 @@ func formatMessagef(format string, v ...interface{}) string {
 }
 
 // convertKeysAndValues 将键值对转换为zap字段
-func convertKeysAndValues(keysAndValues ...interface{}) []zap.Field {
+func convertKeysAndValues(keysAndValues ...any) []zap.Field {
 	if len(keysAndValues) == 0 {
 		return nil
 	}

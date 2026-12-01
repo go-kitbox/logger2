@@ -171,7 +171,7 @@ func TestDeriveCronLogger(t *testing.T) {
 func TestCronFormatTimes(t *testing.T) {
 	t.Run("格式化时间测试", func(t *testing.T) {
 		now := time.Date(2023, 12, 25, 10, 30, 45, 0, time.UTC)
-		input := []interface{}{"key1", now, "key2", "value2", now}
+		input := []any{"key1", now, "key2", "value2", now}
 
 		result := cronFormatTimes(input)
 
@@ -184,7 +184,7 @@ func TestCronFormatTimes(t *testing.T) {
 	})
 
 	t.Run("无时间值测试", func(t *testing.T) {
-		input := []interface{}{"key1", "value1", "key2", 123}
+		input := []any{"key1", "value1", "key2", 123}
 
 		result := cronFormatTimes(input)
 
@@ -192,7 +192,7 @@ func TestCronFormatTimes(t *testing.T) {
 	})
 
 	t.Run("空切片测试", func(t *testing.T) {
-		input := []interface{}{}
+		input := []any{}
 
 		result := cronFormatTimes(input)
 
@@ -201,7 +201,7 @@ func TestCronFormatTimes(t *testing.T) {
 
 	t.Run("混合类型测试", func(t *testing.T) {
 		now := time.Now()
-		input := []interface{}{123, "string", now, true, 45.67}
+		input := []any{123, "string", now, true, 45.67}
 
 		result := cronFormatTimes(input)
 

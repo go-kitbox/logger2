@@ -49,16 +49,16 @@ func (l *gormLogger) LogMode(level thirdGormLogger.LogLevel) thirdGormLogger.Int
 }
 
 // Info callbacks.go replace c.processor.db.gormLogger.Info(context.Background(), "replacing callback `%v` from %v\n", name, utils.FileWithLineNum())
-func (l *gormLogger) Info(ctx context.Context, msg string, data ...interface{}) {
+func (l *gormLogger) Info(ctx context.Context, msg string, data ...any) {
 	l.Logger.Info(fmt.Sprintf(msg, data...))
 }
 
-func (l *gormLogger) Warn(ctx context.Context, s string, i ...interface{}) {
-	l.Logger.Warn(s, zap.Any(`值`, append([]interface{}{utils.FileWithLineNum()}, i...)))
+func (l *gormLogger) Warn(ctx context.Context, s string, i ...any) {
+	l.Logger.Warn(s, zap.Any(`值`, append([]any{utils.FileWithLineNum()}, i...)))
 }
 
-func (l *gormLogger) Error(ctx context.Context, s string, i ...interface{}) {
-	l.Logger.Error(s, zap.Any(`值`, append([]interface{}{utils.FileWithLineNum()}, i...)))
+func (l *gormLogger) Error(ctx context.Context, s string, i ...any) {
+	l.Logger.Error(s, zap.Any(`值`, append([]any{utils.FileWithLineNum()}, i...)))
 }
 
 func (l *gormLogger) Trace(ctx context.Context, begin time.Time, fc func() (string, int64), err error) {
@@ -103,7 +103,7 @@ func (l *gormLogger) Trace(ctx context.Context, begin time.Time, fc func() (stri
 		}
 	}
 }
-func (l *gormLogger) gormFields(msg string, data ...interface{}) []zap.Field {
+func (l *gormLogger) gormFields(msg string, data ...any) []zap.Field {
 	return []zap.Field{
 		zap.String(`信息`, fmt.Sprintf(msg, data...)),
 	}

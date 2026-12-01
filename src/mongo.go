@@ -29,7 +29,7 @@ func (l MongoLogger) Options() *options.LoggerOptions {
 		SetComponentLevel(options.LogComponentCommand, options.LogLevelDebug)
 }
 
-func (l MongoLogger) Info(level int, msg string, data ...interface{}) {
+func (l MongoLogger) Info(level int, msg string, data ...any) {
 	switch options.LogLevel(level) {
 	case options.LogLevelDebug:
 		l.Logger.Debug(msg, anyToZapFieldMongo(data...)...)
@@ -40,7 +40,7 @@ func (l MongoLogger) Info(level int, msg string, data ...interface{}) {
 	}
 }
 
-func (l MongoLogger) Error(err error, msg string, data ...interface{}) {
+func (l MongoLogger) Error(err error, msg string, data ...any) {
 	l.Logger.Error(msg, append(anyToZapFieldMongo(data...), zap.Error(err))...)
 }
 

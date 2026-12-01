@@ -42,7 +42,7 @@ func TestGoZeroLogger(t *testing.T) {
 
 	// 测试结构化日志方法
 	t.Run("结构化日志方法", func(t *testing.T) {
-		gzLogger.Debugv(map[string]interface{}{"debug": "data"})
+		gzLogger.Debugv(map[string]any{"debug": "data"})
 		gzLogger.Infov([]string{"info", "array"})
 		gzLogger.Errorv(struct{ Name string }{Name: "error struct"})
 		gzLogger.Slowv(42)

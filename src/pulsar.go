@@ -29,7 +29,7 @@ func (p pulsarLogger) WithFields(fields log.Fields) log.Entry {
 	return p.SubLogger(fields)
 }
 
-func (p pulsarLogger) WithField(name string, value interface{}) log.Entry {
+func (p pulsarLogger) WithField(name string, value any) log.Entry {
 	return NewPulsarLogger(p.Logger.With(zap.Any(name, value)))
 }
 
@@ -37,34 +37,34 @@ func (p pulsarLogger) WithError(err error) log.Entry {
 	return NewPulsarLogger(p.Logger.With(zap.Error(err)))
 }
 
-func (p pulsarLogger) Debug(args ...interface{}) {
+func (p pulsarLogger) Debug(args ...any) {
 	p.Logger.Debug(``, zap.Any(`参数`, args))
 }
 
-func (p pulsarLogger) Info(args ...interface{}) {
+func (p pulsarLogger) Info(args ...any) {
 	p.Logger.Info(``, zap.Any(`参数`, args))
 }
 
-func (p pulsarLogger) Warn(args ...interface{}) {
+func (p pulsarLogger) Warn(args ...any) {
 	p.Logger.Warn(``, zap.Any(`参数`, args))
 }
 
-func (p pulsarLogger) Error(args ...interface{}) {
+func (p pulsarLogger) Error(args ...any) {
 	p.Logger.Error(``, zap.Any(`参数`, args))
 }
 
-func (p pulsarLogger) Debugf(format string, args ...interface{}) {
+func (p pulsarLogger) Debugf(format string, args ...any) {
 	p.Logger.Debug(fmt.Sprintf(format, args...))
 }
 
-func (p pulsarLogger) Infof(format string, args ...interface{}) {
+func (p pulsarLogger) Infof(format string, args ...any) {
 	p.Logger.Info(fmt.Sprintf(format, args...))
 }
 
-func (p pulsarLogger) Warnf(format string, args ...interface{}) {
+func (p pulsarLogger) Warnf(format string, args ...any) {
 	p.Logger.Warn(fmt.Sprintf(format, args...))
 }
 
-func (p pulsarLogger) Errorf(format string, args ...interface{}) {
+func (p pulsarLogger) Errorf(format string, args ...any) {
 	p.Logger.Error(fmt.Sprintf(format, args...))
 }
